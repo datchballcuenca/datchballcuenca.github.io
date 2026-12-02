@@ -7,6 +7,16 @@
 .livebtn{display:inline-flex;align-items:center;gap:8px;background:#e11d48;color:#fff;text-decoration:none;font-family:var(--cond);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:15px;padding:8px 14px;border-radius:10px;white-space:nowrap}
 .livebtn i,.livecard i{width:10px;height:10px;border-radius:50%;background:#fff;flex:none;animation:livepulse 1.6s infinite}
 @keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.xcard{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,#0b1338,#1d2c6e);color:#fff;border-radius:16px;padding:18px;margin:18px 0}
+.xcard img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.xcard h3{font-family:var(--display);font-weight:400;font-size:clamp(24px,3.6vw,34px);line-height:1.05;margin:4px 0 8px;color:#fff}
+.xcard p{margin:0 0 6px;color:#DCE2F5}
+.xcard .eyebrow{color:#FFD45C}
+.xcard .xb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.xcard .xb a{text-decoration:none}
+.xcard .btn.alt{background:#FFD45C;color:#0b1338}
+.xcard .btn.gh{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+@media (max-width:640px){.xcard{grid-template-columns:1fr}.xcard img{max-width:220px}}
 .livecard{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,#be123c,#e11d48);color:#fff;text-decoration:none;border-radius:16px;padding:18px 22px;margin:18px 0}
 .livecard b{font-family:var(--display);font-weight:400;font-size:clamp(22px,3.4vw,30px);text-transform:uppercase;line-height:1.05;display:flex;align-items:center;gap:12px}
 .livecard span{font-size:15px;opacity:.95}
@@ -192,16 +202,18 @@ function gameCard(m,showScore){const a=TM[m.a],b=TM[m.b];const mine=!st.school||
   <div class="tm ${wb?'win':''}"><img src="${logo(b)}" alt=""><b>${esc(b.n)}</b>${showScore||r?`<span class="sc">${sb}</span>`:''}</div></article>`}
 function concSeg(){return `<div class="seg" role="group" aria-label="Concentración">${[1,2,3,4,5,6].map(j=>`<button data-conc="${j}" aria-pressed="${st.conc===j}">${ORD[j]} · ${CONF[j%2?'E':'O']}<span class="d">${DATES[j]?fmtDate(j):'por confirmar'}</span></button>`).join('')}</div>`}
 // ---------- views
+function xmasMode(){return new Date()>=new Date(2026,11,11,22,0)}
 function vInicio(){
-  const next=2;const tgt=new Date(2026,11,11,16,0);
+  const next=2;const XM=xmasMode();
   return `<section class="view">
   <div class="hero"><img src="${A.hero}" alt="Liga Escolar Datchball 2026/27 · Somos Deporte 3-18 · Cuenca">
-   <div class="heroband"><div class="nextc"><span class="eyebrow" style="color:var(--lime)">Próxima concentración</span><b class="t">${ORD[next]} concentración · Conferencia Oeste</b><span>${fmtDate(next)} · 16:00 · Pabellón CEIP Ciudad Encantada</span></div>
+   <div class="heroband"><div class="nextc">${XM?`<span class="eyebrow" style="color:#FFD45C">Próximo evento</span><b class="t">VIII Torneo de Navidad</b><span>viernes, 18 de diciembre · 16:00 · Pabellón Luis Yufera Recuenco (Universidad)</span>`:`<span class="eyebrow" style="color:var(--lime)">Próxima concentración</span><b class="t">${ORD[next]} concentración · Conferencia Oeste</b><span>${fmtDate(next)} · 16:00 · Pabellón CEIP Ciudad Encantada</span>`}</div>
    <div class="count" id="count" aria-label="Cuenta atrás"></div></div></div>
   <a class="livecard" href="https://copafacil.com/-34f3w" target="_blank" rel="noopener"><div><b><i></i>Resultados en directo</b><span>Marcadores, clasificaciones y horarios al momento en Copa Fácil</span></div><em>Abrir Copa Fácil →</em></a>
   <div class="grid g2">
    ${['E','O'].map(k=>{const ts=D.teams.filter(t=>t.k===k);const cn=c=>ts.filter(t=>t.c===c).length;return `<a class="card conf" href="#calendario" data-goconf="${k}" style="--c:var(--${k==='E'?'este':'oeste'});text-decoration:none;color:inherit"><img src="${A['conf_'+k]}" alt="Logo Conferencia ${CONF[k]}"><div><h3>Conferencia ${CONF[k]}</h3><p>${ts.length} equipos · empieza el ${k==='E'?'27 de noviembre':'11 de diciembre'}</p><div class="stat">${CATS.map(c=>`<span class="chip ${c}">${CAT[c]} ${cn(c)}</span>`).join('')}</div></div></a>`}).join('')}
   </div>
+  <div class="xcard"><a href="../docs/Cartel_VIII_Torneo_Navidad_Datchball_2026-27.pdf" target="_blank" rel="noopener"><img src="../img/torneo-navidad-2026.jpg" alt="Cartel del VIII Torneo de Navidad de Datchball" loading="lazy"></a><div><span class="eyebrow">Próximo evento tras la 2ª concentración</span><h3>VIII Torneo de Navidad</h3><p><b>Viernes 18 de diciembre</b> · 16:00 a 21:00 h (aprox.) · Pabellón Luis Yufera Recuenco (Universidad)</p><p>Benjamín, Alevín y Secundaria. Los equipos de la liga ya están inscritos; los equipos nuevos, con la hoja de inscripción <b>hasta el 4 de diciembre</b>.</p><div class="xb"><a class="btn alt" href="../docs/Hoja_Inscripcion_Torneo_Navidad_Datchball_2026-27.pdf" download>Hoja de inscripción</a><a class="btn gh" href="../index.html#torneo-navidad">Toda la información</a></div></div></div>
   <div class="grid g3">
    <div class="card"><span class="eyebrow">La liga en cifras</span><div class="stat" style="margin-top:10px"><span class="chip">74 equipos</span><span class="chip">12 centros</span><span class="chip">309 partidos</span><span class="chip">6 concentraciones</span></div><p class="note" style="margin:10px 0 0">Sistema suizo con bombos: 6 partidos en prebenjamín y 9 en benjamín y alevín.</p></div>
    <div class="card news"><time>18 nov 2026</time><h3>Ya están los horarios de las concentraciones</h3><p>Consulta en el calendario a qué hora y en qué pista juega tu equipo.</p><a href="#calendario">Ver calendario →</a></div>
@@ -255,6 +267,7 @@ function vFotos(){
 function vNoticias(){
   return `<section class="view"><div><span class="eyebrow">Noticias</span><h1 class="h2">Noticias de la liga</h1></div>
   <div class="grid g2">
+   <article class="card news"><time>2 dic 2026 · Próximo evento</time><h3>VIII Torneo de Navidad: viernes 18 de diciembre</h3><p>De 16:00 a 21:00 h en el Pabellón Luis Yufera Recuenco (Universidad), para Benjamín, Alevín y Secundaria. Los equipos de la liga ya están inscritos; los equipos que no juegan la liga pueden apuntarse con la hoja de inscripción hasta el viernes 4 de diciembre.</p><a href="../docs/Hoja_Inscripcion_Torneo_Navidad_Datchball_2026-27.pdf" download>Descargar hoja de inscripción →</a> <a href="../index.html#torneo-navidad">Ver cartel e información →</a></article>
    <article class="card news"><time>2 dic 2026 · En prensa · El Deporte Conquense</time><h3>La Liga Escolar de Datchball de Cuenca arranca con 53 partidos, cinco pistas y una tarde de récord en el CEIP Ciudad Encantada</h3><p>Crónica de la 1ª concentración (Conferencia Este, 27 de noviembre): 53 partidos y 38 equipos en cinco pistas a la vez, de 16:00 a pasadas las 21:00. Artículo de Alberto Val.</p><a href="https://eldeporteconquense.com/noticias/datchball/la-liga-escolar-de-datchball-de-cuenca-arranca-con-53-partidos-cinco-pistas-y-una-tarde-de-record-en-el-ceip-ciudad-encantada/" target="_blank" rel="noopener">Leer la noticia completa ↗</a></article>
    <article class="card news"><time>18 nov 2026</time><h3>Ya están los horarios de las seis concentraciones</h3><p>La 1ª concentración (Conferencia Este) será el 27 de noviembre y la 2ª (Conferencia Oeste) el 11 de diciembre. En el calendario puedes elegir tu colegio y ver sus partidos resaltados.</p></article>
    <article class="card news"><time>17 nov 2026</time><h3>74 equipos y dos conferencias</h3><p>Ya hay 16 equipos prebenjamines, 26 benjamines y 32 alevines de 12 centros y clubes.</p></article>
@@ -288,7 +301,7 @@ function bind(){
 }
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.matches('[data-close]')||e.target.classList.contains('modal'))e.currentTarget.innerHTML=''});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').innerHTML=''});
-function tick(){const el=document.getElementById('count');if(!el)return;const d=Math.max(0,new Date(2026,11,11,16,0)-new Date());const dd=Math.floor(d/864e5),hh=Math.floor(d%864e5/36e5),mm=Math.floor(d%36e5/6e4);
+function tick(){const el=document.getElementById('count');if(!el)return;const d=Math.max(0,(xmasMode()?new Date(2026,11,18,16,0):new Date(2026,11,11,16,0))-new Date());const dd=Math.floor(d/864e5),hh=Math.floor(d%864e5/36e5),mm=Math.floor(d%36e5/6e4);
   el.innerHTML=[[dd,'días'],[hh,'horas'],[mm,'min']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}
 setInterval(tick,30000);
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
