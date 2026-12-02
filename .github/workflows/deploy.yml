@@ -11,17 +11,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Resultados de la liga
+      - name: Noticia El Deporte Conquense
         run: |
           cat > /tmp/patch.py <<'PY'
-          import io,os,sys,re,json
-          RES={"1|0|1":[3,5],"1|0|2":[5,2],"1|0|3":[2,5],"1|0|4":[2,5],"1|0|5":[5,3],"1|1|1":[3,5],"1|1|2":[5,3],"1|1|3":[4,3],"1|1|4":[5,2],"1|1|5":[5,2],"1|2|1":[3,5],"1|2|2":[3,1],"1|2|3":[4,3],"1|2|4":[2,5],"1|2|5":[2,5],"1|3|1":[4,3],"1|3|2":[5,4],"1|3|3":[2,5],"1|3|4":[4,3],"1|3|5":[4,2],"1|4|1":[4,2],"1|4|2":[2,5],"1|4|3":[3,5],"1|4|4":[5,2],"1|4|5":[5,2],"1|5|1":[4,5],"1|5|2":[3,5],"1|5|3":[5,4],"1|5|4":[5,3],"1|5|5":[5,2],"1|6|1":[5,2],"1|6|2":[2,5],"1|6|3":[5,4],"1|6|4":[2,5],"1|6|5":[3,5],"1|7|1":[5,4],"1|7|2":[4,5],"1|7|3":[5,3],"1|7|4":[2,5],"1|7|5":[1,3],"1|8|1":[3,5],"1|8|2":[5,2],"1|8|3":[5,2],"1|8|4":[5,2],"1|8|5":[3,5],"1|9|1":[2,5],"1|9|2":[5,4],"1|9|3":[3,5],"1|9|4":[2,5],"1|9|5":[5,2],"1|10|1":[5,3],"1|10|2":[2,5],"1|10|3":[3,5]}
-          p=os.path.join('.','liga','index.html');s=io.open(p,encoding='utf-8').read()
-          n,c=re.subn(r'/\*RES\*/const RES=.*?;/\*/RES\*/','/*RES*/const RES='+json.dumps(RES)+';/*/RES*/',s,flags=re.S)
-          assert c==1;io.open(p,'w',encoding='utf-8').write(n);print('ok',len(RES))
+          import io,os
+          U='https://eldeporteconquense.com/noticias/datchball/la-liga-escolar-de-datchball-de-cuenca-arranca-con-53-partidos-cinco-pistas-y-una-tarde-de-record-en-el-ceip-ciudad-encantada/'
+          T='La Liga Escolar de Datchball de Cuenca arranca con 53 partidos, cinco pistas y una tarde de récord en el CEIP Ciudad Encantada'
+          def rep(p,pairs):
+            s=io.open(p,encoding='utf-8').read()
+            for a,b in pairs:
+              assert s.count(a)==1,(p,a[:60]);s=s.replace(a,b)
+            io.open(p,'w',encoding='utf-8').write(s);print('ok',p)
+          L=os.path.join('.','liga','index.html')
+          rep(L,[
+           ('Math.max(0,new Date(2026,10,27,16,0)-new Date())','Math.max(0,new Date(2026,11,11,16,0)-new Date())'),
+           ('const next=1;const tgt=new Date(2026,10,27,16,0);','const next=2;const tgt=new Date(2026,11,11,16,0);'),
+           ('<b class="t">${ORD[next]} concentración · Conferencia Este</b>','<b class="t">${ORD[next]} concentración · Conferencia Oeste</b>'),
+           ('<div class="card news"><time>17 nov 2026</time><h3>74 equipos inscritos… ¡y sigue abierta!</h3><p>Prebenjamín 16, benjamín 26 y alevín 32 equipos repartidos en dos conferencias.</p><a href="#equipos">Ver equipos →</a></div>',
+            '<div class="card news"><time>2 dic 2026 · En prensa</time><h3>La liga arranca con 53 partidos y una tarde de récord</h3><p>El Deporte Conquense repasa la 1ª concentración de la Conferencia Este en el CEIP Ciudad Encantada.</p><a href="'+U+'" target="_blank" rel="noopener">Leer en El Deporte Conquense ↗</a></div>'),
+           ('<article class="card news"><time>18 nov 2026</time><h3>Ya están los horarios de las seis concentraciones</h3>',
+            '<article class="card news"><time>2 dic 2026 · En prensa · El Deporte Conquense</time><h3>'+T+'</h3><p>Crónica de la 1ª concentración (Conferencia Este, 27 de noviembre): 53 partidos y 38 equipos en cinco pistas a la vez, de 16:00 a pasadas las 21:00. Artículo de Alberto Val.</p><a href="'+U+'" target="_blank" rel="noopener">Leer la noticia completa ↗</a></article>\n   <article class="card news"><time>18 nov 2026</time><h3>Ya están los horarios de las seis concentraciones</h3>'),
+          ])
+          rep(os.path.join('.','index.html'),[
+           ('<section class="blk"><div class="wrap">\n <span class="eyebrow">Qué hacemos</span>',
+            '<section class="blk"><div class="wrap split">\n <div class="photo"><img src="img/pabellon.jpg" alt="Partidos de la Liga Escolar de Datchball en el pabellón del CEIP Ciudad Encantada"></div>\n <div><span class="eyebrow">En la prensa · 2 dic 2026</span><h2 class="h2" style="font-size:clamp(26px,3.4vw,38px);line-height:1.05">'+T+'</h2>\n  <p class="lead">El Deporte Conquense cuenta cómo fue la 1ª concentración de la liga: 53 partidos, 38 equipos y cinco pistas a la vez en una tarde que acabó pasadas las nueve.</p>\n  <div class="btns" style="margin-top:24px"><a class="btn navy" href="'+U+'" target="_blank" rel="noopener">Leer la noticia ↗</a><a class="btn ghost" href="liga/index.html#noticias" style="color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)">Más noticias de la liga</a></div></div>\n</div></section>\n\n<section class="blk"><div class="wrap">\n <span class="eyebrow">Qué hacemos</span>'),
+          ])
           PY
           python3 /tmp/patch.py
       - name: Guardar en el repositorio
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: Resultados 1a concentracion Este - ronda 21:00 (completa)
+          commit_message: Noticia El Deporte Conquense en inicio y liga
