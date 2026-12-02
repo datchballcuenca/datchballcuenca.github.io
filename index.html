@@ -7,6 +7,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<style>
+.xmas{background:radial-gradient(1200px 500px at 85% -10%,#2b3f8f 0%,transparent 60%),linear-gradient(180deg,#0b1338,#141f55);color:#fff;position:relative;overflow:hidden}
+.xmas .h2{color:#fff}
+.xmas .split{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.xposter{display:block;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45);transform:rotate(-1.5deg);transition:transform .25s;max-width:440px;justify-self:center;width:100%}
+.xposter:hover{transform:rotate(0) scale(1.01)}
+.xposter img{display:block;width:100%;height:auto}
+.xfacts{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.xfacts li{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+.xfacts b{font-family:var(--cond);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#FFD45C;font-size:15px}
+.xfacts span{font-size:18px;color:#EEF1FB}
+.xfacts a,.xnote a{color:#FFD45C}
+.xnote{margin-top:18px;background:rgba(255,255,255,.08);border-left:4px solid #FFD45C;border-radius:10px;padding:14px 16px;color:#DCE2F5;font-size:16px;line-height:1.5}
+.xnote b{color:#fff}
+.xsmall{margin:14px 0 0;color:#AEB8DD;font-size:14px}
+@media (max-width:860px){.xmas .split{grid-template-columns:1fr}.xposter{max-width:340px;transform:none}.xfacts li{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){.xposter{transition:none}}
+</style>
 </head><body>
 <header class="top"><div class="wrap topin">
  <a class="brand" href="index.html"><img src="img/logo-club.png" alt="Escudo del Club Datchball Cuenca" width="48" height="48"><span><b>DATCHBALL CUENCA</b><small>Club deportivo · Cuenca</small></span></a>
@@ -20,8 +38,22 @@
  <div class="wrap"><span class="eyebrow">Club Datchball Cuenca</span>
   <h1>Juega. Comparte. Respeta.</h1>
   <p>Somos el club de datchball de Cuenca: extraescolares en colegios de la ciudad y la Liga Escolar de Datchball, siempre con equipos mixtos.</p>
-  <div class="btns"><a class="btn" href="extraescolares.html">Quiero apuntarme</a><a class="btn ghost" href="liga/index.html">Liga escolar 2026/27</a><a class="btn live" href="https://copafacil.com/-34f3w" target="_blank" rel="noopener"><i class="dot"></i>Resultados en directo</a></div>
+  <div class="btns"><a class="btn" href="extraescolares.html">Quiero apuntarme</a><a class="btn ghost" href="liga/index.html">Liga escolar 2026/27</a><a class="btn pink" href="#torneo-navidad">Torneo de Navidad · 18 dic</a><a class="btn live" href="https://copafacil.com/-34f3w" target="_blank" rel="noopener"><i class="dot"></i>Resultados en directo</a></div>
  </div><img class="ball" src="img/ball_orange.png" alt=""></section>
+
+<section class="blk xmas" id="torneo-navidad"><div class="wrap split">
+ <a class="xposter" href="docs/Cartel_VIII_Torneo_Navidad_Datchball_2026-27.pdf" target="_blank" rel="noopener" title="Ver el cartel en grande"><img src="img/torneo-navidad-2026.jpg" alt="Cartel del VIII Torneo de Navidad de Datchball: viernes 18 de diciembre, de 16:00 a 21:00, Pabellón Luis Yufera Recuenco (Universidad). Benjamín, Alevín y Secundaria." loading="lazy"></a>
+ <div><span class="eyebrow" style="color:#FFD45C">Próximo evento · ¡Os esperamos!</span><h2 class="h2">VIII Torneo de Navidad de Datchball</h2>
+  <ul class="xfacts">
+   <li><b>Cuándo</b><span>Viernes 18 de diciembre de 2026 · de 16:00 a 21:00 h (aprox.)</span></li>
+   <li><b>Dónde</b><span>Pabellón Luis Yufera Recuenco (Universidad) · <a href="https://www.google.com/maps/search/?api=1&query=Pabell%C3%B3n+Luis+Yufera+Recuenco+Cuenca" target="_blank" rel="noopener">Cómo llegar ↗</a></span></li>
+   <li><b>Categorías</b><span>Benjamín, Alevín y Secundaria · equipos mixtos</span></li>
+   <li><b>Inscripción</b><span>Equipos nuevos: hasta el <b style="color:#fff;font-family:inherit;letter-spacing:0;text-transform:none;font-size:inherit">viernes 4 de diciembre</b></span></li>
+  </ul>
+  <div class="xnote"><b>¿Tu equipo juega la Liga Escolar?</b> Ya está inscrito con sus datos: no tenéis que rellenar nada. <b>¿Sois un equipo nuevo?</b> Descargad la hoja de inscripción, rellenadla (de 6 a 13 jugadores/as) y enviadla a <a href="mailto:ciudadencantadadeportiva@gmail.com">ciudadencantadadeportiva@gmail.com</a>.</div>
+  <div class="btns" style="margin-top:22px"><a class="btn" href="docs/Hoja_Inscripcion_Torneo_Navidad_Datchball_2026-27.pdf" download>Hoja de inscripción (PDF)</a><a class="btn ghost" href="docs/Cartel_VIII_Torneo_Navidad_Datchball_2026-27.pdf" target="_blank" rel="noopener">Ver cartel</a></div>
+  <p class="xsmall">Dudas: 666 730 732 · 626 678 639 · 664 792 173. Con la colaboración del Ayuntamiento de Cuenca y Grupo Best.</p></div>
+</div></section>
 
 <section class="blk"><div class="wrap split">
  <div><span class="eyebrow">¿Qué es el datchball?</span><h2 class="h2">Un deporte para todas y todos</h2>
