@@ -193,10 +193,10 @@ function gameCard(m,showScore){const a=TM[m.a],b=TM[m.b];const mine=!st.school||
 function concSeg(){return `<div class="seg" role="group" aria-label="Concentración">${[1,2,3,4,5,6].map(j=>`<button data-conc="${j}" aria-pressed="${st.conc===j}">${ORD[j]} · ${CONF[j%2?'E':'O']}<span class="d">${DATES[j]?fmtDate(j):'por confirmar'}</span></button>`).join('')}</div>`}
 // ---------- views
 function vInicio(){
-  const next=1;const tgt=new Date(2026,10,27,16,0);
+  const next=2;const tgt=new Date(2026,11,11,16,0);
   return `<section class="view">
   <div class="hero"><img src="${A.hero}" alt="Liga Escolar Datchball 2026/27 · Somos Deporte 3-18 · Cuenca">
-   <div class="heroband"><div class="nextc"><span class="eyebrow" style="color:var(--lime)">Próxima concentración</span><b class="t">${ORD[next]} concentración · Conferencia Este</b><span>${fmtDate(next)} · 16:00 · Pabellón CEIP Ciudad Encantada</span></div>
+   <div class="heroband"><div class="nextc"><span class="eyebrow" style="color:var(--lime)">Próxima concentración</span><b class="t">${ORD[next]} concentración · Conferencia Oeste</b><span>${fmtDate(next)} · 16:00 · Pabellón CEIP Ciudad Encantada</span></div>
    <div class="count" id="count" aria-label="Cuenta atrás"></div></div></div>
   <a class="livecard" href="https://copafacil.com/-34f3w" target="_blank" rel="noopener"><div><b><i></i>Resultados en directo</b><span>Marcadores, clasificaciones y horarios al momento en Copa Fácil</span></div><em>Abrir Copa Fácil →</em></a>
   <div class="grid g2">
@@ -205,7 +205,7 @@ function vInicio(){
   <div class="grid g3">
    <div class="card"><span class="eyebrow">La liga en cifras</span><div class="stat" style="margin-top:10px"><span class="chip">74 equipos</span><span class="chip">12 centros</span><span class="chip">309 partidos</span><span class="chip">6 concentraciones</span></div><p class="note" style="margin:10px 0 0">Sistema suizo con bombos: 6 partidos en prebenjamín y 9 en benjamín y alevín.</p></div>
    <div class="card news"><time>18 nov 2026</time><h3>Ya están los horarios de las concentraciones</h3><p>Consulta en el calendario a qué hora y en qué pista juega tu equipo.</p><a href="#calendario">Ver calendario →</a></div>
-   <div class="card news"><time>17 nov 2026</time><h3>74 equipos inscritos… ¡y sigue abierta!</h3><p>Prebenjamín 16, benjamín 26 y alevín 32 equipos repartidos en dos conferencias.</p><a href="#equipos">Ver equipos →</a></div>
+   <div class="card news"><time>2 dic 2026 · En prensa</time><h3>La liga arranca con 53 partidos y una tarde de récord</h3><p>El Deporte Conquense repasa la 1ª concentración de la Conferencia Este en el CEIP Ciudad Encantada.</p><a href="https://eldeporteconquense.com/noticias/datchball/la-liga-escolar-de-datchball-de-cuenca-arranca-con-53-partidos-cinco-pistas-y-una-tarde-de-record-en-el-ceip-ciudad-encantada/" target="_blank" rel="noopener">Leer en El Deporte Conquense ↗</a></div>
   </div></section>`}
 function vCalendario(){
   let ms=M.filter(m=>m.j===st.conc&&(!st.cat||m.c===st.cat));
@@ -255,6 +255,7 @@ function vFotos(){
 function vNoticias(){
   return `<section class="view"><div><span class="eyebrow">Noticias</span><h1 class="h2">Noticias de la liga</h1></div>
   <div class="grid g2">
+   <article class="card news"><time>2 dic 2026 · En prensa · El Deporte Conquense</time><h3>La Liga Escolar de Datchball de Cuenca arranca con 53 partidos, cinco pistas y una tarde de récord en el CEIP Ciudad Encantada</h3><p>Crónica de la 1ª concentración (Conferencia Este, 27 de noviembre): 53 partidos y 38 equipos en cinco pistas a la vez, de 16:00 a pasadas las 21:00. Artículo de Alberto Val.</p><a href="https://eldeporteconquense.com/noticias/datchball/la-liga-escolar-de-datchball-de-cuenca-arranca-con-53-partidos-cinco-pistas-y-una-tarde-de-record-en-el-ceip-ciudad-encantada/" target="_blank" rel="noopener">Leer la noticia completa ↗</a></article>
    <article class="card news"><time>18 nov 2026</time><h3>Ya están los horarios de las seis concentraciones</h3><p>La 1ª concentración (Conferencia Este) será el 27 de noviembre y la 2ª (Conferencia Oeste) el 11 de diciembre. En el calendario puedes elegir tu colegio y ver sus partidos resaltados.</p></article>
    <article class="card news"><time>17 nov 2026</time><h3>74 equipos y dos conferencias</h3><p>Ya hay 16 equipos prebenjamines, 26 benjamines y 32 alevines de 12 centros y clubes.</p></article>
   </div>
@@ -287,7 +288,7 @@ function bind(){
 }
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.matches('[data-close]')||e.target.classList.contains('modal'))e.currentTarget.innerHTML=''});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').innerHTML=''});
-function tick(){const el=document.getElementById('count');if(!el)return;const d=Math.max(0,new Date(2026,10,27,16,0)-new Date());const dd=Math.floor(d/864e5),hh=Math.floor(d%864e5/36e5),mm=Math.floor(d%36e5/6e4);
+function tick(){const el=document.getElementById('count');if(!el)return;const d=Math.max(0,new Date(2026,11,11,16,0)-new Date());const dd=Math.floor(d/864e5),hh=Math.floor(d%864e5/36e5),mm=Math.floor(d%36e5/6e4);
   el.innerHTML=[[dd,'días'],[hh,'horas'],[mm,'min']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}
 setInterval(tick,30000);
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
