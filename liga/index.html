@@ -153,6 +153,18 @@ footer.foot{background:#fff;border-top:4px solid var(--pink);padding-block:16px}
 footer.foot img{display:block;max-width:100%;height:auto;margin:0 auto}
 footer.foot p{text-align:center;font-size:13px;color:#5A6488;margin:8px 0 0}
 .modal{position:fixed;inset:0;background:rgba(5,10,30,.6);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:20}
+.fgrid{columns:3 240px;column-gap:12px}
+.fitem{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid;border-radius:12px;overflow:hidden}
+.fitem img{display:block;width:100%;height:auto;transition:transform .25s}
+.fitem:hover img,.fitem:focus-visible img{transform:scale(1.03)}
+.modal.fbox{background:rgba(5,10,30,.94);gap:8px}
+.fbox figure{margin:0;max-width:min(1200px,100%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.fbox img{max-width:100%;max-height:82vh;border-radius:10px;display:block}
+.fbox figcaption{color:#DCE2F5;font-size:14px;text-align:center}
+.fbox .x{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.12);color:#fff;border:0;font-size:28px;width:44px;height:44px;border-radius:50%;cursor:pointer}
+.fnav{flex:none;background:rgba(255,255,255,.12);color:#fff;border:0;font-size:34px;width:46px;height:46px;border-radius:50%;cursor:pointer}
+@media (max-width:640px){.fnav{position:absolute;bottom:16px}.fnav.p{left:16px}.fnav.n{right:16px}.fgrid{columns:2 140px;column-gap:8px}.fitem{margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.fitem img{transition:none}}
 .modal .card{max-width:560px;width:100%;max-height:90vh;overflow:auto}
 .x{float:right;background:none;border:0;font-size:26px;color:var(--muted);cursor:pointer;line-height:1}
 @media (max-width:640px){.heroband{grid-template-columns:1fr}.slot{grid-template-columns:1fr}.brand b{font-size:20px}}
@@ -258,15 +270,20 @@ function vEquipos(){
   ${['E','O'].map(k=>CATS.filter(c=>!st.cat||c===st.cat).map(c=>{const ts=D.teams.filter(t=>t.k===k&&t.c===c&&(!st.school||schoolKey(t.s)===st.school)&&(!q||t.n.toLowerCase().includes(q))).sort((a,b)=>a.pot-b.pot||a.n.localeCompare(b.n,'es'));
     if(!ts.length)return '';return `<div><h2 style="font-family:var(--cond);font-weight:800;font-size:22px;margin-bottom:8px"><span class="chip ${k}">Conferencia ${CONF[k]}</span> <span class="chip ${c}">${CAT[c]}</span></h2><div class="tlist">${ts.map(t=>`<button class="tcard" data-team="${esc(t.id)}"><img src="${logo(t)}" alt=""><span style="min-width:0"><b>${esc(t.n)}</b><span>${esc(school(t))} · Bombo ${t.pot}</span></span></button>`).join('')}</div></div>`}).join('')).join('')}
   </section>`}
+const FOTOS={1:[["c1_01","Jugadora concentrada antes de un lanzamiento"],["c1_02","Jugador atrapando la pelota ante la mirada de sus compañeros"],["c1_03","Saludo entre equipos al terminar el partido"],["c1_04","Jugadores del CEIP Federico Muelas con varias pelotas"],["c1_05","Jugador preparando un lanzamiento"],["c1_06","Jugador con la pelota en las manos"],["c1_07","Jugador calentando antes de su partido"]]};
+function openFoto(j,i){const L=FOTOS[j];if(!L)return;i=(i+L.length)%L.length;const [f,a]=L[i];
+ document.getElementById('modal').innerHTML=`<div class="modal fbox" role="dialog" aria-modal="true" aria-label="Foto ${i+1} de ${L.length}"><button class="x" aria-label="Cerrar" data-close>×</button><button class="fnav p" aria-label="Foto anterior" data-fi="${i-1}" data-fj="${j}">‹</button><figure><img src="img/fotos/${f}.jpg" alt="${esc(a)}"><figcaption>${esc(a)} · ${i+1}/${L.length}</figcaption></figure><button class="fnav n" aria-label="Foto siguiente" data-fi="${i+1}" data-fj="${j}">›</button></div>`;
+ document.querySelectorAll('[data-fi]').forEach(b=>b.onclick=e=>{e.stopPropagation();openFoto(+b.dataset.fj,+b.dataset.fi)})}
 function vFotos(){
+  const L=FOTOS[st.conc]||[];
   return `<section class="view"><div><span class="eyebrow">Fotos</span><h1 class="h2">Galería de las concentraciones</h1><p class="lead">Después de cada tarde, la organización subirá aquí las fotos, ordenadas por concentración.</p></div>
   ${concSeg()}
-  <div class="empty"><b>Todavía no hay fotos de la ${ORD[st.conc]} concentración</b>Aparecerán aquí después del ${fmtDate(st.conc)}.</div>
-  <div class="grid g3">${[1,2,3].map(i=>`<div class="ph">Hueco para foto ${i}</div>`).join('')}</div>
-  <div class="admin"><span class="eyebrow" style="color:var(--fg)">Vista del modo organizador · boceto</span><h3>Subir fotos</h3><p class="note" style="margin:4px 0 12px">Seleccionas las fotos desde el ordenador o el móvil, eliges la concentración y se publican en la galería.</p><div class="row"><button class="btn alt" disabled>Elegir fotos</button><button class="btn" disabled>Publicar en la galería</button></div><p class="note" style="margin:10px 0 0">Recuerda publicar solo fotos con autorización de imagen de las familias.</p></div></section>`}
+  ${L.length?`<p class="note" style="margin:0">${L.length} fotos de la ${ORD[st.conc]} concentración · ${fmtDate(st.conc)}. Toca una foto para verla en grande.</p><div class="fgrid">${L.map(([f,a],i)=>`<button class="fitem" data-foto="${i}" aria-label="Ver en grande: ${esc(a)}"><img src="img/fotos/${f}_t.jpg" alt="${esc(a)}" loading="lazy"></button>`).join('')}</div>`:`<div class="empty"><b>Todavía no hay fotos de la ${ORD[st.conc]} concentración</b>Aparecerán aquí después del ${fmtDate(st.conc)}.</div>`}
+  </section>`}
 function vNoticias(){
   return `<section class="view"><div><span class="eyebrow">Noticias</span><h1 class="h2">Noticias de la liga</h1></div>
   <div class="grid g2">
+   <article class="card news"><time>3 dic 2026 · Galería</time><h3>Ya están las fotos de la 1ª concentración</h3><p>Una selección de las mejores imágenes de la tarde del 27 de noviembre en el CEIP Ciudad Encantada.</p><a href="#fotos">Ver la galería →</a></article>
    <article class="card news"><time>2 dic 2026 · Próximo evento</time><h3>VIII Torneo de Navidad: viernes 18 de diciembre</h3><p>De 16:00 a 21:00 h en el Pabellón Luis Yufera Recuenco (Universidad), para Benjamín, Alevín y Secundaria. Los equipos de la liga ya están inscritos; los equipos que no juegan la liga pueden apuntarse con la hoja de inscripción hasta el viernes 4 de diciembre.</p><a href="../docs/Hoja_Inscripcion_Torneo_Navidad_Datchball_2026-27.pdf" download>Descargar hoja de inscripción →</a> <a href="../index.html#torneo-navidad">Ver cartel e información →</a></article>
    <article class="card news"><time>2 dic 2026 · En prensa · El Deporte Conquense</time><h3>La Liga Escolar de Datchball de Cuenca arranca con 53 partidos, cinco pistas y una tarde de récord en el CEIP Ciudad Encantada</h3><p>Crónica de la 1ª concentración (Conferencia Este, 27 de noviembre): 53 partidos y 38 equipos en cinco pistas a la vez, de 16:00 a pasadas las 21:00. Artículo de Alberto Val.</p><a href="https://eldeporteconquense.com/noticias/datchball/la-liga-escolar-de-datchball-de-cuenca-arranca-con-53-partidos-cinco-pistas-y-una-tarde-de-record-en-el-ceip-ciudad-encantada/" target="_blank" rel="noopener">Leer la noticia completa ↗</a></article>
    <article class="card news"><time>18 nov 2026</time><h3>Ya están los horarios de las seis concentraciones</h3><p>La 1ª concentración (Conferencia Este) será el 27 de noviembre y la 2ª (Conferencia Oeste) el 11 de diciembre. En el calendario puedes elegir tu colegio y ver sus partidos resaltados.</p></article>
@@ -291,6 +308,7 @@ function render(){const h=(location.hash||'#inicio').slice(1);st.view=VIEWS.some
   const f={inicio:vInicio,calendario:vCalendario,resultados:vResultados,clasificacion:vClasif,equipos:vEquipos,fotos:vFotos,noticias:vNoticias,info:vInfo}[st.view];
   document.getElementById('app').innerHTML=f();bind();tick();}
 function bind(){
+  document.querySelectorAll('[data-foto]').forEach(b=>b.onclick=()=>openFoto(st.conc,+b.dataset.foto));
   document.querySelectorAll('[data-conc]').forEach(b=>b.onclick=()=>{st.conc=+b.dataset.conc;save();render()});
   document.querySelectorAll('[data-conf]').forEach(b=>b.onclick=()=>{st.confT=b.dataset.conf;render()});
   document.querySelectorAll('[data-goconf]').forEach(b=>b.onclick=()=>{st.conc=b.dataset.goconf==='E'?1:2;save()});
@@ -300,7 +318,7 @@ function bind(){
   document.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>teamModal(b.dataset.team));
 }
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.matches('[data-close]')||e.target.classList.contains('modal'))e.currentTarget.innerHTML=''});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').innerHTML=''});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').innerHTML='';const fb=document.querySelector('.fbox');if(fb&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))fb.querySelector(e.key==='ArrowLeft'?'.fnav.p':'.fnav.n').click()});
 function tick(){const el=document.getElementById('count');if(!el)return;const d=Math.max(0,(xmasMode()?new Date(2026,11,18,16,0):new Date(2026,11,11,16,0))-new Date());const dd=Math.floor(d/864e5),hh=Math.floor(d%864e5/36e5),mm=Math.floor(d%36e5/6e4);
   el.innerHTML=[[dd,'días'],[hh,'horas'],[mm,'min']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}
 setInterval(tick,30000);
