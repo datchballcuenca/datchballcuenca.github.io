@@ -11,67 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Guia de tallas en la tienda
+      - name: Nombre Los Guepardos
         run: |
-          echo "c3206585a9951930b8463a4aeabc07dca715eb8242574aaea2bd72cda5833ba0  tienda.html" | sha256sum -c -
-          cat > /tmp/t.b64 <<'B64'
-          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
-          b6buheU4M6F2fvSz/1fAfwF7iJZvJTAAAA==
-          B64
-          tr -d ' \n' < /tmp/t.b64 | base64 -d | gunzip > tienda.html
-          grep -c 'guia-tallas' tienda.html
+          python3 - <<'PY'
+          import io
+          p='liga/index.html';s=io.open(p,encoding='utf-8').read()
+          n=s.count('4ºB (nombre pendiente)');assert n>0
+          s=s.replace('4ºB (nombre pendiente)','LOS GUEPARDOS');io.open(p,'w',encoding='utf-8').write(s);print('ok',n)
+          PY
       - name: Guardar en el repositorio
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: Guia de tallas en la tienda
+          commit_message: Nombre del equipo 4B Angeles Gasset - Los Guepardos
